@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EYPA Ambassadors</title>
+  <meta name="description" content="EYPA Ambassadors — a student-led network for youth leadership, academic debate and civic engagement across Europe." />
+
+  <!-- Fonts: Fraunces (display serif) + Inter (UI/body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind (Play CDN, pinned). For production, compile Tailwind with the CLI instead. -->
+  <script src="https://cdn.tailwindcss.com/3.4.16"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: { DEFAULT: '#0F2547', 50: '#EEF2F9', 100: '#D9E1EF', 700: '#16325E', 800: '#0F2547', 900: '#0A1A33' },
+            gold: { DEFAULT: '#F59E0B', 600: '#D97706', 100: '#FEF3C7' },
+            paper: '#F8FAFC',
+            ink: '#334155',
+          },
+          fontFamily: {
+            display: ['Fraunces', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          boxShadow: {
+            soft: '0 1px 2px rgba(15,37,71,.04), 0 8px 24px -8px rgba(15,37,71,.12)',
+            lift: '0 2px 4px rgba(15,37,71,.06), 0 20px 40px -12px rgba(15,37,71,.22)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Lucide icons (pinned) -->
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+
+  <style>
+    body { font-feature-settings: "ss01", "cv11"; }
+    /* Scroll-reveal animation */
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.is-visible { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+      html { scroll-behavior: auto; }
+    }
+    /* Accordion panel height animation */
+    .acc-panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .3s ease; }
+    .acc-panel > div { overflow: hidden; }
+    .acc-item.open .acc-panel { grid-template-rows: 1fr; }
+    .acc-item.open .acc-icon { transform: rotate(45deg); }
+    /* Subtle star-ring motif used behind the hero */
+    .star-ring { background-image: radial-gradient(circle, rgba(245,158,11,.9) 1.5px, transparent 2px); }
+    /* Modal */
+    .modal { visibility: hidden; opacity: 0; transition: opacity .2s ease, visibility .2s; }
+    .modal.open { visibility: visible; opacity: 1; }
+    .modal .modal-card { transform: translateY(12px) scale(.98); transition: transform .25s ease; }
+    .modal.open .modal-card { transform: none; }
+    /* Photo placeholder texture */
+    .ph { background-image: linear-gradient(135deg, rgba(255,255,255,.08) 25%, transparent 25%, transparent 50%, rgba(255,255,255,.08) 50%, rgba(255,255,255,.08) 75%, transparent 75%); background-size: 22px 22px; }
+  </style>
+</head>
+
+<body class="bg-paper text-ink font-sans antialiased">
+
+<!-- ============================================================
+     1. STICKY NAVIGATION
+     ============================================================ -->
+<header id="top" class="sticky top-0 z-40 border-b border-navy/5 bg-paper/80 backdrop-blur-lg transition-shadow" data-nav>
+  <nav class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8" aria-label="Main">
+    <!-- Wordmark -->
+    <a href="#top" class="flex items-center gap-2.5" aria-label="EYPA Ambassadors home">
+      <span class="relative grid h-10 w-10 place-items-center rounded-xl bg-navy text-gold shadow-soft">
+        <i data-lucide="landmark" class="h-5 w-5"></i>
+      </span>
+      <span class="leading-tight">
+        <span class="block font-display text-lg font-semibold tracking-tight text-navy">EYPA</span>
+        <span class="block text-[11px] font-semibold uppercase tracking-[.18em] text-gold-600">Ambassadors</span>
+      </span>
+    </a>
+
+    <!-- Desktop links -->
+    <div class="hidden items-center gap-1 md:flex">
+      <a href="#about" class="rounded-lg px-3 py-2 text-sm font-medium text-navy/80 transition hover:bg-navy/5 hover:text-navy">About</a>
+      <a href="#activities" class="rounded-lg px-3 py-2 text-sm font-medium text-navy/80 transition hover:bg-navy/5 hover:text-navy">Academic Activities</a>
+      <a href="#ambassadors" class="rounded-lg px-3 py-2 text-sm font-medium text-navy/80 transition hover:bg-navy/5 hover:text-navy">Ambassadors</a>
+      <a href="#events" class="rounded-lg px-3 py-2 text-sm font-medium text-navy/80 transition hover:bg-navy/5 hover:text-navy">Events</a>
+      <a href="#faq" class="rounded-lg px-3 py-2 text-sm font-medium text-navy/80 transition hover:bg-navy/5 hover:text-navy">FAQ</a>
+      <button type="button" data-open-apply class="ml-3 inline-flex items-center gap-2 rounded-full bg-gold px-5 py-2.5 text-sm font-semibold text-navy shadow-soft transition hover:bg-gold-600 hover:text-white">
+        Join Us <i data-lucide="arrow-right" class="h-4 w-4"></i>
+      </button>
+    </div>
+
+    <!-- Mobile toggle -->
+    <button type="button" id="menuBtn" class="grid h-10 w-10 place-items-center rounded-lg text-navy hover:bg-navy/5 md:hidden" aria-controls="mobileMenu" aria-expanded="false" aria-label="Open menu">
+      <i data-lucide="menu" class="h-6 w-6" data-icon-open></i>
+      <i data-lucide="x" class="hidden h-6 w-6" data-icon-close></i>
+    </button>
+  </nav>
+
+  <!-- Mobile menu -->
+  <div id="mobileMenu" class="hidden border-t border-navy/5 bg-paper md:hidden">
+    <div class="space-y-1 px-4 py-4">
+      <a href="#about" class="block rounded-lg px-3 py-2.5 font-medium text-navy hover:bg-navy/5">About</a>
+      <a href="#activities" class="block rounded-lg px-3 py-2.5 font-medium text-navy hover:bg-navy/5">Academic Activities</a>
+      <a href="#ambassadors" class="block rounded-lg px-3 py-2.5 font-medium text-navy hover:bg-navy/5">Ambassadors</a>
+      <a href="#events" class="block rounded-lg px-3 py-2.5 font-medium text-navy hover:bg-navy/5">Events</a>
+      <a href="#faq" class="block rounded-lg px-3 py-2.5 font-medium text-navy hover:bg-navy/5">FAQ</a>
+      <button type="button" data-open-apply class="mt-2 flex w-full items-center justify-center gap-2 rounded-full bg-gold px-5 py-3 font-semibold text-navy">
+        Join Us <i data-lucide="arrow-right" class="h-4 w-4"></i>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- ============================================================
+     2. HERO
+     ============================================================ -->
+<section class="relative overflow-hidden">
+  <!-- Decorative background -->
+  <div class="pointer-events-none absolute inset-0 -z-10">
+    <div class="absolute -right-40 -top-40 h-[520px] w-[520px] rounded-full bg-gold/10 blur-3xl"></div>
+    <div class="absolute -left-32 top-40 h-[420px] w-[420px] rounded-full bg-navy/10 blur-3xl"></div>
+  </div>
+
+  <div class="mx-auto grid max-w-7xl items-center gap-12 px-4 pb-20 pt-12 sm:px-6 md:pt-20 lg:grid-cols-12 lg:gap-10 lg:px-8 lg:pb-28">
+    <!-- Copy -->
+    <div class="reveal lg:col-span-6">
+      <span class="inline-flex items-center gap-2 rounded-full border border-navy/10 bg-white/70 px-3 py-1.5 text-xs font-semibold uppercase tracking-[.14em] text-navy shadow-soft backdrop-blur">
+        <span class="h-1.5 w-1.5 rounded-full bg-gold"></span> Student-led · Europe-minded
+      </span>
+      <h1 class="mt-6 font-display text-4xl font-semibold leading-[1.08] tracking-tight text-navy sm:text-5xl lg:text-6xl">
+        Where young voices<br class="hidden sm:block" />
+        shape <span class="relative whitespace-nowrap text-gold-600">Europe's<svg class="absolute -bottom-2 left-0 w-full" viewBox="0 0 200 12" fill="none" aria-hidden="true"><path d="M2 9c40-6 120-8 196-3" stroke="#F59E0B" stroke-width="3" stroke-linecap="round"/></svg></span> conversation.
+      </h1>
+      <p class="mt-6 max-w-xl text-lg leading-relaxed text-ink">
+        EYPA Ambassadors is a community of students who debate policy, simulate parliamentary sessions and build the diplomatic skills to lead. We turn curiosity about Europe into informed, confident civic action — and no prior experience is needed.
+      </p>
+      <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+        <a href="#activities" class="inline-flex items-center justify-center gap-2 rounded-full bg-navy px-6 py-3.5 font-semibold text-white shadow-lift transition hover:-translate-y-0.5 hover:bg-navy-700">
+          Explore Programs <i data-lucide="arrow-down-right" class="h-4 w-4"></i>
+        </a>
+        <a href="https://www.instagram.com/eypambassadors/" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 rounded-full border border-navy/15 bg-white px-6 py-3.5 font-semibold text-navy shadow-soft transition hover:-translate-y-0.5 hover:border-gold">
+          <i data-lucide="instagram" class="h-4 w-4"></i> Follow on Instagram
+        </a>
+      </div>
+      <!-- Quick stats (PLACEHOLDER numbers — update with real figures) -->
+      <dl class="mt-10 grid max-w-md grid-cols-3 gap-4 border-t border-navy/10 pt-6">
+        <div><dt class="text-xs font-medium uppercase tracking-wider text-ink/70">Ambassadors</dt><dd class="font-display text-2xl font-semibold text-navy">40+</dd></div>
+        <div><dt class="text-xs font-medium uppercase tracking-wider text-ink/70">Sessions / yr</dt><dd class="font-display text-2xl font-semibold text-navy">25</dd></div>
+        <div><dt class="text-xs font-medium uppercase tracking-wider text-ink/70">Countries</dt><dd class="font-display text-2xl font-semibold text-navy">12</dd></div>
+      </dl>
+    </div>
+
+    <!-- Bento collage (replace .ph blocks with <img> tags from your Instagram) -->
+    <div class="reveal lg:col-span-6" style="transition-delay:.12s">
+      <div class="relative">
+        <div class="star-ring absolute -right-6 -top-6 hidden h-28 w-28 rounded-full opacity-60 [background-size:14px_14px] sm:block"></div>
+        <div class="grid grid-cols-6 grid-rows-6 gap-3 rounded-3xl border border-white/60 bg-white/50 p-3 shadow-lift backdrop-blur sm:gap-4 sm:p-4" style="aspect-ratio: 1 / .92">
+          <figure class="ph relative col-span-4 row-span-4 overflow-hidden rounded-2xl bg-gradient-to-br from-navy to-navy-700">
+            <div class="absolute inset-0 grid place-items-center text-white/25"><i data-lucide="mic-vocal" class="h-16 w-16"></i></div>
+            <img src="images/hero-1.jpg" alt="EYPA Ambassadors at a General Assembly" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" />
+            <figcaption class="absolute bottom-3 left-3 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-navy">General Assembly</figcaption>
+          </figure>
+          <figure class="ph relative col-span-2 row-span-3 overflow-hidden rounded-2xl bg-gradient-to-br from-gold to-gold-600">
+            <div class="absolute inset-0 grid place-items-center text-white/40"><i data-lucide="messages-square" class="h-10 w-10"></i></div>
+            <img src="images/hero-2.jpg" alt="Students debating" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" />
+            <figcaption class="absolute bottom-2 left-2 rounded-full bg-white/90 px-2.5 py-0.5 text-[11px] font-semibold text-navy">Debates</figcaption>
+          </figure>
+          <figure class="ph relative col-span-2 row-span-3 overflow-hidden rounded-2xl bg-gradient-to-br from-slate-500 to-slate-700">
+            <div class="absolute inset-0 grid place-items-center text-white/30"><i data-lucide="presentation" class="h-10 w-10"></i></div>
+            <img src="images/hero-3.jpg" alt="A workshop session" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" />
+            <figcaption class="absolute bottom-2 left-2 rounded-full bg-white/90 px-2.5 py-0.5 text-[11px] font-semibold text-navy">Workshops</figcaption>
+          </figure>
+          <figure class="ph relative col-span-3 row-span-2 overflow-hidden rounded-2xl bg-gradient-to-br from-navy-700 to-slate-600">
+            <div class="absolute inset-0 grid place-items-center text-white/25"><i data-lucide="users" class="h-9 w-9"></i></div>
+            <img src="images/hero-4.jpg" alt="The ambassador cohort" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" />
+            <figcaption class="absolute bottom-2 left-2 rounded-full bg-white/90 px-2.5 py-0.5 text-[11px] font-semibold text-navy">Cohort</figcaption>
+          </figure>
+          <div class="col-span-1 row-span-2 grid place-items-center rounded-2xl bg-navy-50 text-navy"><i data-lucide="globe-2" class="h-6 w-6"></i></div>
+        </div>
+        <!-- Floating glass badge -->
+        <div class="absolute -bottom-6 -left-2 flex items-center gap-3 rounded-2xl border border-white/70 bg-white/80 px-4 py-3 shadow-lift backdrop-blur sm:-left-8">
+          <span class="grid h-10 w-10 place-items-center rounded-xl bg-gold-100 text-gold-600"><i data-lucide="calendar-check" class="h-5 w-5"></i></span>
+          <div>
+            <p class="text-xs font-medium text-ink/70">Next session</p>
+            <p class="text-sm font-semibold text-navy" id="nextEventBadge">See upcoming events</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     3. MISSION & PILLARS
+     ============================================================ -->
+<section id="about" class="scroll-mt-20 bg-white py-20 sm:py-28">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="reveal grid gap-10 lg:grid-cols-12">
+      <div class="lg:col-span-5">
+        <p class="text-sm font-semibold uppercase tracking-[.16em] text-gold-600">About us</p>
+        <h2 class="mt-3 font-display text-3xl font-semibold tracking-tight text-navy sm:text-4xl">An academic home for the next generation of European citizens.</h2>
+      </div>
+      <div class="space-y-5 text-lg leading-relaxed lg:col-span-7">
+        <p>We are a student-led ambassador programme connecting young people who care about how Europe works — and how it could work better. Through structured debate, parliamentary simulation and research, our ambassadors learn to read policy critically, argue with evidence and listen across differences.</p>
+        <p>Our ambassadors carry that experience back into their schools, universities and communities, opening the door for the next cohort of curious newcomers.</p>
+      </div>
+    </div>
+
+    <!-- Pillars -->
+    <div class="mt-16 grid gap-6 md:grid-cols-3">
+      <article class="reveal group rounded-3xl border border-navy/5 bg-paper p-8 shadow-soft transition hover:-translate-y-1 hover:shadow-lift">
+        <span class="grid h-12 w-12 place-items-center rounded-2xl bg-navy text-gold transition group-hover:scale-105"><i data-lucide="graduation-cap" class="h-6 w-6"></i></span>
+        <h3 class="mt-6 font-display text-xl font-semibold text-navy">Academic Excellence &amp; Debate</h3>
+        <p class="mt-3 leading-relaxed">Rigorous preparation, research briefs and moderated debate formats that sharpen argument, rhetoric and critical thinking.</p>
+      </article>
+      <article class="reveal group rounded-3xl border border-navy/5 bg-paper p-8 shadow-soft transition hover:-translate-y-1 hover:shadow-lift" style="transition-delay:.08s">
+        <span class="grid h-12 w-12 place-items-center rounded-2xl bg-gold text-navy transition group-hover:scale-105"><i data-lucide="scale" class="h-6 w-6"></i></span>
+        <h3 class="mt-6 font-display text-xl font-semibold text-navy">Youth Diplomacy &amp; Policy</h3>
+        <p class="mt-3 leading-relaxed">Committee work and resolution drafting on real European challenges — from climate and digital rights to migration and democracy.</p>
+      </article>
+      <article class="reveal group rounded-3xl border border-navy/5 bg-paper p-8 shadow-soft transition hover:-translate-y-1 hover:shadow-lift" style="transition-delay:.16s">
+        <span class="grid h-12 w-12 place-items-center rounded-2xl bg-navy-50 text-navy transition group-hover:scale-105"><i data-lucide="handshake" class="h-6 w-6"></i></span>
+        <h3 class="mt-6 font-display text-xl font-semibold text-navy">Peer Mentorship &amp; Community</h3>
+        <p class="mt-3 leading-relaxed">Experienced ambassadors coach newcomers, so everyone — from first-time speakers to seasoned delegates — grows together.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     4. ACADEMIC ACTIVITIES (filterable + modal detail)
+     ============================================================ -->
+<section id="activities" class="scroll-mt-20 py-20 sm:py-28">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="reveal flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+      <div class="max-w-2xl">
+        <p class="text-sm font-semibold uppercase tracking-[.16em] text-gold-600">Academic activities</p>
+        <h2 class="mt-3 font-display text-3xl font-semibold tracking-tight text-navy sm:text-4xl">Programmes that turn ideas into impact.</h2>
+      </div>
+      <!-- Filter tabs (rendered by JS) -->
+      <div id="activityFilters" role="tablist" aria-label="Filter activities" class="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 md:mx-0 md:flex-wrap md:px-0"></div>
+    </div>
+    <div id="activityGrid" class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3"></div>
+  </div>
+</section>
+
+<!-- ============================================================
+     5. UPCOMING EVENTS (timeline)
+     ============================================================ -->
+<section id="events" class="scroll-mt-20 bg-navy py-20 text-white sm:py-28">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="reveal flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+      <div class="max-w-2xl">
+        <p class="text-sm font-semibold uppercase tracking-[.16em] text-gold">Upcoming events</p>
+        <h2 class="mt-3 font-display text-3xl font-semibold tracking-tight sm:text-4xl">Save the date.</h2>
+        <p class="mt-4 text-white/70">Sessions, workshops and deadlines for the season ahead. Spots are limited — register early.</p>
+      </div>
+      <div id="eventFilters" role="tablist" aria-label="Filter events by format" class="flex flex-wrap gap-2"></div>
+    </div>
+
+    <ol id="eventList" class="relative mt-12 space-y-5 border-l border-white/15 pl-6 sm:pl-8"></ol>
+  </div>
+</section>
+
+<!-- ============================================================
+     6. MEET THE AMBASSADORS
+     ============================================================ -->
+<section id="ambassadors" class="scroll-mt-20 bg-white py-20 sm:py-28">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="reveal mx-auto max-w-2xl text-center">
+      <p class="text-sm font-semibold uppercase tracking-[.16em] text-gold-600">Meet the cohort</p>
+      <h2 class="mt-3 font-display text-3xl font-semibold tracking-tight text-navy sm:text-4xl">Our Ambassadors</h2>
+      <p class="mt-4 text-lg">Students from different universities and disciplines, united by a curiosity about Europe's future.</p>
+    </div>
+    <div id="ambassadorGrid" class="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4"></div>
+  </div>
+</section>
+
+<!-- ============================================================
+     7. FAQ & HOW TO GET INVOLVED
+     ============================================================ -->
+<section id="faq" class="scroll-mt-20 py-20 sm:py-28">
+  <div class="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+    <div class="reveal lg:col-span-5">
+      <p class="text-sm font-semibold uppercase tracking-[.16em] text-gold-600">Get involved</p>
+      <h2 class="mt-3 font-display text-3xl font-semibold tracking-tight text-navy sm:text-4xl">Questions, answered.</h2>
+      <p class="mt-4 text-lg leading-relaxed">Thinking about joining? Here's what students ask us most. Still unsure — just reach out.</p>
+
+      <!-- Steps -->
+      <ol class="mt-8 space-y-4">
+        <li class="flex gap-4"><span class="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-navy font-semibold text-gold">1</span><div><p class="font-semibold text-navy">Register your interest</p><p class="text-sm">Fill in the short form — it takes two minutes.</p></div></li>
+        <li class="flex gap-4"><span class="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-navy font-semibold text-gold">2</span><div><p class="font-semibold text-navy">Meet the team</p><p class="text-sm">Join an open session or a short informal chat.</p></div></li>
+        <li class="flex gap-4"><span class="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-navy font-semibold text-gold">3</span><div><p class="font-semibold text-navy">Start as an Ambassador</p><p class="text-sm">Get paired with a mentor and join your first committee.</p></div></li>
+      </ol>
+      <button type="button" data-open-apply class="mt-8 inline-flex items-center gap-2 rounded-full bg-gold px-6 py-3.5 font-semibold text-navy shadow-soft transition hover:bg-gold-600 hover:text-white">
+        Apply / Register interest <i data-lucide="send" class="h-4 w-4"></i>
+      </button>
+    </div>
+
+    <div id="faqList" class="reveal space-y-3 lg:col-span-7"></div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============================================================
+     8. FOOTER
+     ============================================================ -->
+<footer class="bg-navy-900 text-white/80">
+  <div class="mx-auto grid max-w-7xl gap-10 px-4 py-16 sm:px-6 md:grid-cols-4 lg:px-8">
+    <div class="md:col-span-2">
+      <a href="#top" class="flex items-center gap-2.5">
+        <span class="grid h-10 w-10 place-items-center rounded-xl bg-white/10 text-gold"><i data-lucide="landmark" class="h-5 w-5"></i></span>
+        <span class="font-display text-lg font-semibold text-white">EYPA Ambassadors</span>
+      </a>
+      <p class="mt-4 max-w-sm text-sm leading-relaxed text-white/60">A student-led network for youth leadership, academic discourse and civic engagement across Europe.</p>
+      <a href="https://www.instagram.com/eypambassadors/" target="_blank" rel="noopener" class="mt-6 inline-flex items-center gap-2 rounded-full border border-white/15 px-4 py-2 text-sm font-medium text-white transition hover:border-gold hover:text-gold">
+        <i data-lucide="instagram" class="h-4 w-4"></i> @eypambassadors
+      </a>
+    </div>
+    <div>
+      <p class="text-sm font-semibold uppercase tracking-wider text-white">Explore</p>
+      <ul class="mt-4 space-y-2.5 text-sm">
+        <li><a href="#about" class="transition hover:text-gold">About</a></li>
+        <li><a href="#activities" class="transition hover:text-gold">Academic Activities</a></li>
+        <li><a href="#events" class="transition hover:text-gold">Events</a></li>
+        <li><a href="#ambassadors" class="transition hover:text-gold">Ambassadors</a></li>
+        <li><a href="#faq" class="transition hover:text-gold">FAQ</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="text-sm font-semibold uppercase tracking-wider text-white">Contact</p>
+      <ul class="mt-4 space-y-2.5 text-sm">
+        <!-- PLACEHOLDER email — replace in SITE config below too -->
+        <li><a href="mailto:hello@eypambassadors.org" class="inline-flex items-center gap-2 transition hover:text-gold" data-contact-email><i data-lucide="mail" class="h-4 w-4"></i> <span>hello@eypambassadors.org</span></a></li>
+        <li><button type="button" data-open-apply class="inline-flex items-center gap-2 transition hover:text-gold"><i data-lucide="user-plus" class="h-4 w-4"></i> Join the programme</button></li>
+      </ul>
+    </div>
+  </div>
+  <div class="border-t border-white/10">
+    <div class="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-6 text-xs text-white/50 sm:flex-row sm:justify-between sm:px-6 lg:px-8">
+      <p>&copy; <span id="year"></span> EYPA Ambassadors. All rights reserved.</p>
+      <a href="#top" class="inline-flex items-center gap-1 hover:text-gold">Back to top <i data-lucide="arrow-up" class="h-3 w-3"></i></a>
+    </div>
+  </div>
+</footer>
+
+<!-- ============================================================
+     MODALS
+     ============================================================ -->
+<!-- Activity detail modal -->
+<div id="activityModal" class="modal fixed inset-0 z-50 grid place-items-center p-4" role="dialog" aria-modal="true" aria-labelledby="amTitle">
+  <div class="absolute inset-0 bg-navy-900/60 backdrop-blur-sm" data-close-modal></div>
+  <div class="modal-card relative w-full max-w-lg overflow-hidden rounded-3xl bg-white shadow-lift">
+    <div class="ph h-28 bg-gradient-to-br from-navy to-navy-700" id="amHeader"></div>
+    <button type="button" class="absolute right-4 top-4 grid h-9 w-9 place-items-center rounded-full bg-white/90 text-navy hover:bg-white" data-close-modal aria-label="Close"><i data-lucide="x" class="h-5 w-5"></i></button>
+    <div class="p-7">
+      <span id="amBadge" class="inline-block rounded-full bg-gold-100 px-3 py-1 text-xs font-semibold text-gold-600"></span>
+      <h3 id="amTitle" class="mt-3 font-display text-2xl font-semibold text-navy"></h3>
+      <p id="amBody" class="mt-3 leading-relaxed"></p>
+      <ul id="amPoints" class="mt-5 space-y-2 text-sm"></ul>
+      <button type="button" data-open-apply class="mt-7 inline-flex w-full items-center justify-center gap-2 rounded-full bg-navy px-6 py-3 font-semibold text-white transition hover:bg-navy-700">I'm interested <i data-lucide="arrow-right" class="h-4 w-4"></i></button>
+    </div>
+  </div>
+</div>
+
+<!-- Application / Interest modal -->
+<div id="applyModal" class="modal fixed inset-0 z-50 grid place-items-center p-4" role="dialog" aria-modal="true" aria-labelledby="apTitle">
+  <div class="absolute inset-0 bg-navy-900/60 backdrop-blur-sm" data-close-modal></div>
+  <div class="modal-card relative max-h-[92vh] w-full max-w-lg overflow-y-auto rounded-3xl bg-white p-7 shadow-lift sm:p-8">
+    <button type="button" class="absolute right-4 top-4 grid h-9 w-9 place-items-center rounded-full text-navy hover:bg-navy/5" data-close-modal aria-label="Close"><i data-lucide="x" class="h-5 w-5"></i></button>
+
+    <div id="applyFormWrap">
+      <span class="grid h-12 w-12 place-items-center rounded-2xl bg-gold-100 text-gold-600"><i data-lucide="user-plus" class="h-6 w-6"></i></span>
+      <h3 id="apTitle" class="mt-4 font-display text-2xl font-semibold text-navy">Join EYPA Ambassadors</h3>
+      <p class="mt-2 text-sm">Tell us a little about yourself and we'll be in touch.</p>
+
+      <form id="applyForm" class="mt-6 space-y-4" novalidate>
+        <div class="grid gap-4 sm:grid-cols-2">
+          <label class="block text-sm font-medium text-navy">Full name
+            <input name="name" required autocomplete="name" class="mt-1.5 w-full rounded-xl border border-slate-200 bg-paper px-3.5 py-2.5 text-ink outline-none transition focus:border-gold focus:ring-2 focus:ring-gold/30" />
+          </label>
+          <label class="block text-sm font-medium text-navy">Email
+            <input name="email" type="email" required autocomplete="email" class="mt-1.5 w-full rounded-xl border border-slate-200 bg-paper px-3.5 py-2.5 text-ink outline-none transition focus:border-gold focus:ring-2 focus:ring-gold/30" />
+          </label>
+        </div>
+        <label class="block text-sm font-medium text-navy">School / University
+          <input name="school" class="mt-1.5 w-full rounded-xl border border-slate-200 bg-paper px-3.5 py-2.5 text-ink outline-none transition focus:border-gold focus:ring-2 focus:ring-gold/30" />
+        </label>
+        <label class="block text-sm font-medium text-navy">I'm interested in
+          <select name="interest" id="interestSelect" class="mt-1.5 w-full rounded-xl border border-slate-200 bg-paper px-3.5 py-2.5 text-ink outline-none transition focus:border-gold focus:ring-2 focus:ring-gold/30">
+            <option>Becoming an Ambassador</option>
+            <option>Attending an event</option>
+            <option>Partnering / speaking</option>
+            <option>General question</option>
+          </select>
+        </label>
+        <label class="block text-sm font-medium text-navy">Message <span class="font-normal text-ink/60">(optional)</span>
+          <textarea name="message" id="applyMessage" rows="3" class="mt-1.5 w-full resize-none rounded-xl border border-slate-200 bg-paper px-3.5 py-2.5 text-ink outline-none transition focus:border-gold focus:ring-2 focus:ring-gold/30"></textarea>
+        </label>
+        <p id="formError" class="hidden text-sm font-medium text-red-600">Please enter your name and a valid email address.</p>
+        <button type="submit" class="flex w-full items-center justify-center gap-2 rounded-full bg-gold px-6 py-3.5 font-semibold text-navy transition hover:bg-gold-600 hover:text-white">
+          Send <i data-lucide="send" class="h-4 w-4"></i>
+        </button>
+        <p class="text-center text-xs text-ink/60">This opens your email app with your details filled in.</p>
+      </form>
+    </div>
+
+    <div id="applySuccess" class="hidden py-6 text-center">
+      <span class="mx-auto grid h-14 w-14 place-items-center rounded-full bg-emerald-50 text-emerald-600"><i data-lucide="check" class="h-7 w-7"></i></span>
+      <h3 class="mt-4 font-display text-2xl font-semibold text-navy">Thank you!</h3>
+      <p class="mt-2">Your email draft is ready — hit send and we'll reply soon. Meanwhile, follow us on Instagram.</p>
+      <a href="https://www.instagram.com/eypambassadors/" target="_blank" rel="noopener" class="mt-6 inline-flex items-center gap-2 rounded-full border border-navy/15 px-5 py-2.5 font-semibold text-navy hover:border-gold"><i data-lucide="instagram" class="h-4 w-4"></i> @eypambassadors</a>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     CONTENT + BEHAVIOUR
+     Edit the SITE object to update content; markup is rendered from it.
+     Items marked PLACEHOLDER are sample content — replace with real details.
+     ============================================================ -->
+<script>
+const SITE = {
+  // PLACEHOLDER: replace with your real contact address or a Google Form / Linktree URL
+  contactEmail: 'hello@eypambassadors.org',
+  applyUrl: null, // e.g. 'https://forms.gle/...' — if set, the form links there instead of email
+
+  activities: [
+    { cat: 'Simulations', icon: 'landmark', title: 'Parliamentary Simulation Sessions',
+      desc: 'Full-day sessions modelled on European parliamentary procedure: committee work, teambuilding and a closing General Assembly.',
+      points: ['Committee research briefs provided', 'Chairs and mentors guide every committee', 'Open to first-time delegates'] },
+    { cat: 'Simulations', icon: 'gavel', title: 'Mini-Sessions & Debate Nights',
+      desc: 'Short evening formats to practise speaking, points of information and resolution drafting in a relaxed setting.',
+      points: ['90-minute format', 'Rotating motions on current affairs', 'Great entry point for newcomers'] },
+    { cat: 'Workshops', icon: 'pen-line', title: 'Policy Writing Workshop',
+      desc: 'Learn to turn a messy problem into a clear, evidence-based policy proposal — from framing to operative clauses.',
+      points: ['Hands-on drafting exercises', 'Feedback from experienced chairs', 'Templates you can reuse'] },
+    { cat: 'Workshops', icon: 'mic', title: 'Public Speaking & Rhetoric Lab',
+      desc: 'Practical coaching on structure, delivery and persuasion for debates, interviews and presentations.',
+      points: ['Small-group practice', 'Recorded feedback rounds', 'Confidence-building focus'] },
+    { cat: 'Lectures', icon: 'presentation', title: 'Guest Lectures & Panels',
+      desc: 'Conversations with academics, policymakers and alumni on the questions shaping Europe today.',
+      points: ['Q&A with every speaker', 'Hybrid attendance available', 'Networking afterwards'] },
+    { cat: 'Publications', icon: 'book-open-text', title: 'Ambassador Policy Journal',
+      desc: 'A student-edited collection of essays and policy briefs written by our ambassadors and members.',
+      points: ['Peer-review process', 'Editorial mentorship', 'Published online each term'] },
+  ],
+
+  // PLACEHOLDER events — replace with your real calendar
+  events: [
+    { date: '2027-01-17', title: 'Winter Mini-Session: Digital Rights in Europe', format: 'In-Person', place: 'University Campus', time: '10:00 – 17:00', kind: 'Session' },
+    { date: '2027-01-31', title: 'Application Deadline — Spring Cohort', format: 'Online', place: 'Online form', time: '23:59 CET', kind: 'Deadline' },
+    { date: '2027-02-12', title: 'Policy Writing Workshop', format: 'Hybrid', place: 'Library Seminar Room + Zoom', time: '18:00 – 20:00', kind: 'Workshop' },
+    { date: '2027-03-05', title: 'Guest Panel: The Future of EU Enlargement', format: 'Hybrid', place: 'Main Auditorium + Livestream', time: '17:30 – 19:30', kind: 'Lecture' },
+    { date: '2027-04-09', title: 'Spring Regional Session', format: 'In-Person', place: 'City Hall', time: '3 days', kind: 'Session' },
+  ],
+
+  // PLACEHOLDER ambassadors — replace names, roles and quotes with your real team.
+  // Photos load from images/ambassador-1.jpg, -2.jpg … in order; add `photo: 'images/x.jpg'` to override.
+  ambassadors: [
+    { name: 'Ambassador Name', role: 'President', uni: 'University · Political Science', quote: 'Debate taught me that listening is the most persuasive skill.' },
+    { name: 'Ambassador Name', role: 'Head of Academics', uni: 'University · International Law', quote: 'Every resolution starts with a good question.' },
+    { name: 'Ambassador Name', role: 'Events Coordinator', uni: 'University · European Studies', quote: 'I joined for the sessions and stayed for the people.' },
+    { name: 'Ambassador Name', role: 'Communications Lead', uni: 'University · Media & Journalism', quote: 'Our stories show that young voices matter.' },
+    { name: 'Ambassador Name', role: 'Mentorship Lead', uni: 'University · Economics', quote: 'My first speech was terrifying — now I help others with theirs.' },
+    { name: 'Ambassador Name', role: 'Partnerships', uni: 'University · Business & Policy', quote: 'Building bridges between students and institutions.' },
+    { name: 'Ambassador Name', role: 'Editor, Policy Journal', uni: 'University · Philosophy', quote: 'Writing clearly is thinking clearly.' },
+    { name: 'Ambassador Name', role: 'Ambassador', uni: 'University · Environmental Science', quote: 'Climate policy needs young people at the table.' },
+  ],
+
+  faqs: [
+    { q: 'Who can apply?', a: 'Any secondary-school or university student with an interest in Europe, politics, law, economics or international affairs. You don\'t need to study a related subject — diverse perspectives make better debates.' },
+    { q: 'Do I need prior debate or parliamentary experience?', a: 'Not at all. Most ambassadors started with zero experience. Our mini-sessions and mentorship programme are designed to help newcomers build confidence step by step.' },
+    { q: 'How much time does it require?', a: 'Expect roughly 2–4 hours a month for regular meetings and workshops, plus optional weekend sessions a few times per term. You choose how involved you want to be.' },
+    { q: 'Does it cost anything to join?', a: 'Membership is free. Some larger sessions may have a small participation fee to cover venue and catering; we work to keep events accessible to everyone.' },
+    { q: 'What languages are events held in?', a: 'Our sessions are primarily held in English, the working language of most European youth debate formats.' },
+    { q: 'Can I attend an event before applying?', a: 'Yes — open events and guest lectures are a great way to meet the team. Register interest via the form and we\'ll send you upcoming dates.' },
+  ],
+};
+
+/* ---------- Helpers ---------- */
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const esc = (s) => String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+const refreshIcons = () => window.lucide && lucide.createIcons();
+
+/* Build filter pill buttons */
+function renderFilters(container, labels, onChange, dark = false) {
+  const base = 'shrink-0 rounded-full px-4 py-2 text-sm font-semibold transition';
+  const on  = dark ? 'bg-gold text-navy' : 'bg-navy text-white shadow-soft';
+  const off = dark ? 'bg-white/10 text-white/80 hover:bg-white/20' : 'bg-white text-navy/70 border border-navy/10 hover:border-gold hover:text-navy';
+  container.innerHTML = labels.map((l, i) =>
+    `<button type="button" role="tab" aria-selected="${i === 0}" data-filter="${esc(l)}" class="${base} ${i === 0 ? on : off}">${esc(l)}</button>`).join('');
+  container.addEventListener('click', e => {
+    const btn = e.target.closest('[data-filter]'); if (!btn) return;
+    $$('[data-filter]', container).forEach(b => {
+      const active = b === btn;
+      b.className = `${base} ${active ? on : off}`;
+      b.setAttribute('aria-selected', active);
+    });
+    onChange(btn.dataset.filter);
+  });
+}
+
+/* ---------- Activities ---------- */
+const catStyle = {
+  Simulations:  { badge: 'bg-navy-50 text-navy',        grad: 'from-navy to-navy-700' },
+  Workshops:    { badge: 'bg-gold-100 text-gold-600',   grad: 'from-gold to-gold-600' },
+  Lectures:     { badge: 'bg-slate-100 text-slate-700', grad: 'from-slate-500 to-slate-700' },
+  Publications: { badge: 'bg-emerald-50 text-emerald-700', grad: 'from-emerald-600 to-teal-700' },
+};
+function renderActivities(filter = 'All') {
+  const grid = $('#activityGrid');
+  grid.innerHTML = SITE.activities.map((a, i) => ({ a, i }))
+    .filter(({ a }) => filter === 'All' || a.cat === filter)
+    .map(({ a, i }) => `
+      <article class="group flex flex-col rounded-3xl border border-navy/5 bg-white p-7 shadow-soft transition hover:-translate-y-1 hover:shadow-lift">
+        <div class="flex items-center justify-between">
+          <span class="rounded-full px-3 py-1 text-xs font-semibold ${catStyle[a.cat].badge}">${esc(a.cat)}</span>
+          <span class="grid h-11 w-11 place-items-center rounded-2xl bg-gradient-to-br ${catStyle[a.cat].grad} text-white"><i data-lucide="${a.icon}" class="h-5 w-5"></i></span>
+        </div>
+        <h3 class="mt-6 font-display text-xl font-semibold text-navy">${esc(a.title)}</h3>
+        <p class="mt-3 flex-1 leading-relaxed">${esc(a.desc)}</p>
+        <button type="button" data-activity="${i}" class="mt-6 inline-flex items-center gap-1.5 self-start text-sm font-semibold text-navy transition group-hover:text-gold-600">
+          Learn more <i data-lucide="arrow-right" class="h-4 w-4 transition group-hover:translate-x-1"></i>
+        </button>
+      </article>`).join('');
+  refreshIcons();
+}
+
+/* ---------- Events ---------- */
+const fmtBadge = { 'In-Person': 'bg-emerald-400/15 text-emerald-300', Hybrid: 'bg-sky-400/15 text-sky-300', Online: 'bg-violet-400/15 text-violet-300' };
+const fmtIcon  = { 'In-Person': 'map-pin', Hybrid: 'monitor-smartphone', Online: 'wifi' };
+function renderEvents(filter = 'All') {
+  const list = $('#eventList');
+  const items = SITE.events.filter(ev => filter === 'All' || ev.format === filter);
+  list.innerHTML = items.length ? items.map(ev => {
+    const d = new Date(ev.date + 'T12:00:00');
+    const mon = d.toLocaleString('en-GB', { month: 'short' });
+    const wk  = d.toLocaleString('en-GB', { weekday: 'long' });
+    const isDeadline = ev.kind === 'Deadline';
+    return `
+      <li class="relative">
+        <span class="absolute -left-[31px] top-7 h-3.5 w-3.5 rounded-full border-2 border-navy ${isDeadline ? 'bg-red-400' : 'bg-gold'} sm:-left-[39px]"></span>
+        <div class="flex flex-col gap-5 rounded-3xl border border-white/10 bg-white/[.04] p-5 backdrop-blur transition hover:bg-white/[.08] sm:flex-row sm:items-center sm:p-6">
+          <div class="flex shrink-0 items-center gap-4 sm:w-28 sm:flex-col sm:items-start sm:gap-0">
+            <div class="grid h-16 w-16 place-items-center rounded-2xl bg-white text-navy">
+              <div class="text-center leading-none"><div class="text-[11px] font-bold uppercase tracking-wider text-gold-600">${mon}</div><div class="mt-1 font-display text-2xl font-semibold">${d.getDate()}</div></div>
+            </div>
+            <span class="text-xs text-white/60 sm:mt-2">${wk}</span>
+          </div>
+          <div class="flex-1">
+            <div class="flex flex-wrap gap-2">
+              <span class="inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold ${fmtBadge[ev.format]}"><i data-lucide="${fmtIcon[ev.format]}" class="h-3 w-3"></i>${esc(ev.format)}</span>
+              <span class="rounded-full px-2.5 py-1 text-xs font-semibold ${isDeadline ? 'bg-red-400/15 text-red-300' : 'bg-white/10 text-white/80'}">${esc(ev.kind)}</span>
+            </div>
+            <h3 class="mt-3 font-display text-lg font-semibold sm:text-xl">${esc(ev.title)}</h3>
+            <p class="mt-1.5 flex flex-wrap gap-x-4 gap-y-1 text-sm text-white/60">
+              <span class="inline-flex items-center gap-1.5"><i data-lucide="clock" class="h-3.5 w-3.5"></i>${esc(ev.time)}</span>
+              <span class="inline-flex items-center gap-1.5"><i data-lucide="map-pin" class="h-3.5 w-3.5"></i>${esc(ev.place)}</span>
+            </p>
+          </div>
+          <button type="button" data-register="${esc(ev.title)}" class="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-gold px-5 py-2.5 text-sm font-semibold text-navy transition hover:bg-white">
+            ${isDeadline ? 'Apply now' : 'Register'} <i data-lucide="arrow-up-right" class="h-4 w-4"></i>
+          </button>
+        </div>
+      </li>`;
+  }).join('') : `<li class="text-white/60">No events in this format right now.</li>`;
+  refreshIcons();
+}
+
+/* ---------- Ambassadors ---------- */
+function renderAmbassadors() {
+  const tones = ['from-navy to-navy-700', 'from-gold to-gold-600', 'from-slate-500 to-slate-700', 'from-navy-700 to-slate-600'];
+  $('#ambassadorGrid').innerHTML = SITE.ambassadors.map((p, i) => {
+    const initials = p.name.split(' ').map(w => w[0]).slice(0, 2).join('');
+    return `
+      <article class="reveal group overflow-hidden rounded-3xl border border-navy/5 bg-paper shadow-soft transition hover:-translate-y-1 hover:shadow-lift" style="transition-delay:${(i % 4) * 0.06}s">
+        <!-- Photo placeholder: swap for <img src="..." alt="${esc(p.name)}" class="h-full w-full object-cover"> -->
+        <div class="ph relative grid aspect-[4/3] place-items-center bg-gradient-to-br ${tones[i % tones.length]}">
+          <span class="grid h-20 w-20 place-items-center rounded-full bg-white/20 font-display text-2xl font-semibold text-white ring-4 ring-white/20">${esc(initials)}</span>
+          <img src="${esc(p.photo || `images/ambassador-${i + 1}.jpg`)}" alt="${esc(p.name)}" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" />
+          <span class="absolute left-4 top-4 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-navy">${esc(p.role)}</span>
+        </div>
+        <div class="p-6">
+          <h3 class="font-display text-lg font-semibold text-navy">${esc(p.name)}</h3>
+          <p class="mt-1 flex items-center gap-1.5 text-sm text-ink/70"><i data-lucide="graduation-cap" class="h-3.5 w-3.5"></i>${esc(p.uni)}</p>
+          <p class="mt-4 border-l-2 border-gold pl-3 text-sm italic leading-relaxed">“${esc(p.quote)}”</p>
+        </div>
+      </article>`;
+  }).join('');
+}
+
+/* ---------- FAQ accordion ---------- */
+function renderFaq() {
+  $('#faqList').innerHTML = SITE.faqs.map((f, i) => `
+    <div class="acc-item rounded-2xl border border-navy/5 bg-white shadow-soft">
+      <button type="button" class="flex w-full items-center justify-between gap-4 px-6 py-5 text-left" aria-expanded="false" aria-controls="faq-${i}" id="faq-btn-${i}">
+        <span class="font-semibold text-navy">${esc(f.q)}</span>
+        <span class="acc-icon grid h-8 w-8 shrink-0 place-items-center rounded-full bg-navy-50 text-navy transition-transform"><i data-lucide="plus" class="h-4 w-4"></i></span>
+      </button>
+      <div class="acc-panel" id="faq-${i}" role="region" aria-labelledby="faq-btn-${i}">
+        <div><p class="px-6 pb-6 leading-relaxed">${esc(f.a)}</p></div>
+      </div>
+    </div>`).join('');
+  $('#faqList').addEventListener('click', e => {
+    const btn = e.target.closest('button[aria-controls]'); if (!btn) return;
+    const item = btn.closest('.acc-item');
+    const open = !item.classList.contains('open');
+    // Single-open behaviour: close others
+    $$('.acc-item', $('#faqList')).forEach(el => { el.classList.remove('open'); $('button', el).setAttribute('aria-expanded', 'false'); });
+    if (open) { item.classList.add('open'); btn.setAttribute('aria-expanded', 'true'); }
+  });
+}
+
+/* ---------- Modals ---------- */
+let lastFocus = null;
+function openModal(id) {
+  lastFocus = document.activeElement;
+  $$('.modal.open').forEach(m => m.classList.remove('open'));
+  const m = $(id); m.classList.add('open');
+  document.body.style.overflow = 'hidden';
+  setTimeout(() => ($('input, button[data-close-modal]', m) || m).focus(), 50);
+}
+function closeModals() {
+  $$('.modal.open').forEach(m => m.classList.remove('open'));
+  document.body.style.overflow = '';
+  lastFocus && lastFocus.focus();
+}
+function openApply(context) {
+  $('#applyFormWrap').classList.remove('hidden');
+  $('#applySuccess').classList.add('hidden');
+  $('#formError').classList.add('hidden');
+  if (context) {
+    $('#interestSelect').value = 'Attending an event';
+    $('#applyMessage').value = `I'd like to register for: ${context}`;
+  }
+  openModal('#applyModal');
+}
+function openActivity(i) {
+  const a = SITE.activities[i];
+  $('#amBadge').textContent = a.cat;
+  $('#amBadge').className = `inline-block rounded-full px-3 py-1 text-xs font-semibold ${catStyle[a.cat].badge}`;
+  $('#amHeader').className = `ph h-28 bg-gradient-to-br ${catStyle[a.cat].grad}`;
+  $('#amTitle').textContent = a.title;
+  $('#amBody').textContent = a.desc;
+  $('#amPoints').innerHTML = a.points.map(p => `<li class="flex gap-2"><i data-lucide="check-circle-2" class="mt-0.5 h-4 w-4 shrink-0 text-gold-600"></i>${esc(p)}</li>`).join('');
+  refreshIcons();
+  openModal('#activityModal');
+}
+
+/* ---------- Scroll reveal ---------- */
+function initReveal() {
+  const io = new IntersectionObserver(entries => entries.forEach(en => {
+    if (en.isIntersecting) { en.target.classList.add('is-visible'); io.unobserve(en.target); }
+  }), { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  $$('.reveal:not(.is-visible)').forEach(el => io.observe(el));
+}
+
+/* ---------- Init ---------- */
+document.addEventListener('DOMContentLoaded', () => {
+  // Contact email from config
+  $$('[data-contact-email]').forEach(a => { a.href = `mailto:${SITE.contactEmail}`; $('span', a).textContent = SITE.contactEmail; });
+  $('#year').textContent = new Date().getFullYear();
+
+  // Activities
+  renderFilters($('#activityFilters'), ['All', ...new Set(SITE.activities.map(a => a.cat))], renderActivities);
+  renderActivities();
+  $('#activityGrid').addEventListener('click', e => { const b = e.target.closest('[data-activity]'); if (b) openActivity(+b.dataset.activity); });
+
+  // Events (only future-dated ones are listed; edit SITE.events to update)
+  const today = new Date().toISOString().slice(0, 10);
+  SITE.events = SITE.events.filter(ev => ev.date >= today).sort((a, b) => a.date.localeCompare(b.date));
+  renderFilters($('#eventFilters'), ['All', ...new Set(SITE.events.map(e => e.format))], renderEvents, true);
+  renderEvents();
+  $('#eventList').addEventListener('click', e => { const b = e.target.closest('[data-register]'); if (b) openApply(b.dataset.register); });
+  const next = SITE.events.find(ev => ev.kind !== 'Deadline');
+  if (next) $('#nextEventBadge').textContent = `${new Date(next.date + 'T12:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })} · ${next.title.split(':')[0]}`;
+
+  renderAmbassadors();
+  renderFaq();
+
+  // Apply buttons
+  document.addEventListener('click', e => {
+    if (e.target.closest('[data-open-apply]')) { e.preventDefault(); closeMobile(); openApply(); }
+    if (e.target.closest('[data-close-modal]')) closeModals();
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeModals(); closeMobile(); } });
+
+  // Form submit → Google Form (if configured) or prefilled email draft
+  $('#applyForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const f = new FormData(e.target);
+    const ok = f.get('name').trim() && /^\S+@\S+\.\S+$/.test(f.get('email'));
+    $('#formError').classList.toggle('hidden', !!ok);
+    if (!ok) return;
+    if (SITE.applyUrl) { window.open(SITE.applyUrl, '_blank', 'noopener'); }
+    else {
+      const body = `Name: ${f.get('name')}\nEmail: ${f.get('email')}\nSchool/University: ${f.get('school')}\nInterest: ${f.get('interest')}\n\n${f.get('message')}`;
+      window.location.href = `mailto:${SITE.contactEmail}?subject=${encodeURIComponent('EYPA Ambassadors — ' + f.get('interest'))}&body=${encodeURIComponent(body)}`;
+    }
+    e.target.reset();
+    $('#applyFormWrap').classList.add('hidden');
+    $('#applySuccess').classList.remove('hidden');
+  });
+
+  // Mobile menu
+  const menuBtn = $('#menuBtn'), menu = $('#mobileMenu');
+  window.closeMobile = () => {
+    menu.classList.add('hidden'); menuBtn.setAttribute('aria-expanded', 'false');
+    $('[data-icon-open]', menuBtn)?.classList.remove('hidden'); $('[data-icon-close]', menuBtn)?.classList.add('hidden');
+  };
+  menuBtn.addEventListener('click', () => {
+    const open = menu.classList.toggle('hidden') === false;
+    menuBtn.setAttribute('aria-expanded', open);
+    $('[data-icon-open]', menuBtn)?.classList.toggle('hidden', open);
+    $('[data-icon-close]', menuBtn)?.classList.toggle('hidden', !open);
+  });
+  $$('a', menu).forEach(a => a.addEventListener('click', closeMobile));
+
+  // Nav shadow on scroll
+  const nav = $('[data-nav]');
+  const onScroll = () => nav.classList.toggle('shadow-soft', window.scrollY > 8);
+  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  refreshIcons();
+  initReveal();
+});
+</script>
+</body>
+</html>
